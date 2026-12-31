@@ -10,6 +10,7 @@ from data_tests import format_tests
 from data_tests.duplicate_entries import DuplicateEntries
 from data_tests.inconsistencies import VoteBreakdownTotals
 from data_tests.missing_values import MissingValue
+from data_tests.split_districts import SplitDistricts
 
 
 class TestResult(unittest.TextTestResult):
@@ -193,6 +194,26 @@ class MissingValuesTest(TestCase):
                         is_first_message = False
 
                 self._assertTrue(passed, f"{self} [{short_path}]", console_message, log_message)
+
+
+class SplitDistrictsTest(TestCase):
+    def test_split_districts(self):
+        log_file_max_examples = TestCase.max_examples if TestCase.truncate_log_file else -1
+        for csv_file, short_path, year in self.get_csv_files():
+            with self.subTest(msg=f"{short_path}", group=year):
+                with open(csv_file, "r") as csv_data:
+                    reader = csv.reader(csv_data)
+                    headers = next(reader)
+
+                    is_primary = "primary" in os.path.basename(csv_file).lower()
+                    data_test = SplitDistricts(headers, is_primary=is_primary)
+                    data_test.test(headers)
+                    for row in reader:
+                        data_test.test(row)
+
+                console_message = data_test.get_failure_message(max_examples=TestCase.max_examples)
+                log_message = data_test.get_failure_message(max_examples=log_file_max_examples)
+                self._assertTrue(data_test.passed, f"{self} [{short_path}]", console_message, log_message)
 
 
 class VoteBreakdownTotalsTest(TestCase):

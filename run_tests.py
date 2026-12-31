@@ -1,13 +1,14 @@
 import argparse
 import unittest
 
-from data_tests.test_data import (DuplicateEntriesTest, FileFormatTests, MissingValuesTest, TestCase, TestResult,
-                                  VoteBreakdownTotalsTest)
+from data_tests.test_data import (DuplicateEntriesTest, FileFormatTests, MissingValuesTest, SplitDistrictsTest,
+                                  TestCase, TestResult, VoteBreakdownTotalsTest)
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("test", choices=["file_format", "duplicate_entries", "missing_values",
-                                         "vote_breakdown_totals"], type=str, help="the data test to run")
+                                         "split_districts", "vote_breakdown_totals"], type=str,
+                        help="the data test to run")
     parser.add_argument("root_path", type=str, help="the absolute path to the repository containing files to test")
     parser.add_argument("--files", type=str, metavar="FILE", nargs="+", help="limit the tests to these specific files, "
                                                                              "specified relative to the root path")
@@ -36,6 +37,8 @@ if __name__ == "__main__":
         test_class = DuplicateEntriesTest
     elif args.test == "missing_values":
         test_class = MissingValuesTest
+    elif args.test == "split_districts":
+        test_class = SplitDistrictsTest
     elif args.test == "vote_breakdown_totals":
         test_class = VoteBreakdownTotalsTest
     else:
