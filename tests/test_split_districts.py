@@ -80,7 +80,7 @@ class SplitDistrictsTest(unittest.TestCase):
 
     def test_placeholders_are_ignored(self):
         for name in ["Write-ins", "Write-In", "Over Votes", "UNDERVOTES", "Total", "No Candidate Filed", "YES", "NO",
-                     "Not Assigned", "Ballots Cast", "Misc.", "Scattering", ""]:
+                     "Not Assigned", "Ballots Cast", "Misc.", "Scattering", "Suppressed", ""]:
             with self.subTest(name=name):
                 rows = [["a", "1", "State House", "1", "", "Ann Smith", "1"],
                         ["b", "2", "State House", "1", "", name, "1"]]
