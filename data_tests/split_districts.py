@@ -17,7 +17,7 @@ class SplitDistricts:
     _placeholder_regex = re.compile(r"\bwrite[\s-]*ins?\b|\b(over|under)[\s-]*votes?\b|\b(over|under)\s*/|\btotals?\b"
                                     r"|\bballots?\b|\b(votes|times) cast\b|\bregistered voters\b|\bscatter"
                                     r"|\bno (candidate|vote)|\bnot assigned\b|^(blank|void)"
-                                    r"|^(yes|no|misc\.?|miscellaneous|others?|rejected|invalid|cast)$|^\W*$",
+                                    r"|^(yes|no|misc\.?|miscellaneous|others?|rejected|invalid|cast|suppressed)$|^\W*$",
                                     re.IGNORECASE)
     _ignored_name_parts = {"jr", "sr", "ii", "iii", "ill", "iv", "dem", "rep", "lib", "ind", "grn"}
     _similarity_threshold = 0.8
